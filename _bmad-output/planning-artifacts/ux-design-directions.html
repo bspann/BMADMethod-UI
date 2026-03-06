@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMADMethod-UI — Design Direction</title>
+<style>
+  :root {
+    --bg-base: #0a0a0a;
+    --bg-surface: #111111;
+    --bg-elevated: #1a1a1a;
+    --border: #27272a;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-disabled: #52525b;
+    --color-analysis: #3b82f6;
+    --color-planning: #22c55e;
+    --color-solutioning: #f97316;
+    --color-implementation: #a855f7;
+    --color-success: #22c55e;
+    --color-inactive: #3f3f46;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: -apple-system, 'Geist', 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS STRIP ─────────────────────────────────── */
+  .progress-strip {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 56px;
+    background: #0d0d0d;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 48px;
+    gap: 24px;
+  }
+
+  .strip-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .strip-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .strip-step {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+
+  .strip-step.done {
+    background: rgba(34,197,94,0.15);
+    color: var(--color-success);
+    border: 1px solid rgba(34,197,94,0.3);
+  }
+
+  .strip-step.current {
+    background: rgba(34,100,220,0.18);
+    color: #60a5fa;
+    border: 1px solid rgba(96,165,250,0.4);
+    font-weight: 600;
+  }
+
+  .strip-step.current::before {
+    content: '▶';
+    font-size: 9px;
+  }
+
+  .strip-step.pending {
+    color: var(--text-disabled);
+    border: 1px solid transparent;
+  }
+
+  .strip-connector {
+    width: 16px;
+    height: 1px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .strip-doc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .strip-doc span {
+    color: var(--color-planning);
+    font-weight: 500;
+  }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    padding: 80px 48px 64px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fafafa 0%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 10px 24px;
+    background: var(--text-primary);
+    color: var(--bg-base);
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    padding: 10px 24px;
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--text-secondary);
+    background: var(--bg-surface);
+  }
+
+  /* ── METHODOLOGY MAP ────────────────────────────────── */
+  .map-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+  }
+
+  .map-header {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .phases {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ── PHASE BLOCK ─────────────────────────────────────── */
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-surface);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .phase-header:hover { background: var(--bg-elevated); }
+
+  .phase-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phase-name {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .phase-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .phase-chevron {
+    color: var(--text-secondary);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+
+  .phase.open .phase-chevron { transform: rotate(90deg); }
+
+  /* ── WORKFLOW CARDS ─────────────────────────────────── */
+  .workflows {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 16px 16px;
+  }
+
+  .phase.open .workflows { display: flex; }
+
+  .workflow-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .caret-col {
+    width: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: transparent;
+  }
+
+  .caret-col.active { color: var(--color-planning); }
+
+  .workflow-card {
+    flex: 1;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+
+  .workflow-card:hover { border-color: #3f3f46; background: #1f1f1f; }
+
+  .workflow-card.inactive {
+    opacity: 0.5;
+  }
+
+  .workflow-card.active {
+    border-color: rgba(34,197,94,0.4);
+    background: rgba(34,197,94,0.05);
+  }
+
+  .workflow-card.active-analysis {
+    border-color: rgba(59,130,246,0.4);
+    background: rgba(59,130,246,0.05);
+  }
+
+  .workflow-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .workflow-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .workflow-badges {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .badge-optional {
+    background: transparent;
+    color: var(--text-disabled);
+    border: 1px dashed #3f3f46;
+  }
+
+  .badge-agent {
+    background: rgba(255,255,255,0.06);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .workflow-command {
+    font-size: 12px;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    color: var(--text-secondary);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+    display: inline-block;
+  }
+
+  /* Progress bar for active workflow */
+  .workflow-progress {
+    margin-top: 10px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+  }
+
+  .progress-meta strong {
+    color: var(--color-planning);
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--color-planning);
+    transition: width 0.3s;
+  }
+
+  /* ── DIVIDER ─────────────────────────────────────────── */
+  .section-divider {
+    max-width: 1280px;
+    margin: 0 auto 48px;
+    padding: 0 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── FOOTER NOTE ─────────────────────────────────────── */
+  .design-note {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 48px 48px;
+    font-size: 12px;
+    color: var(--text-disabled);
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+  }
+
+  .design-note strong { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<!-- ── PROGRESS STRIP ─────────────────────────────────── -->
+<div class="progress-strip">
+  <div class="strip-label">BMADMethod-UI</div>
+  <div class="strip-steps">
+    <div class="strip-step done">✓ Product Brief</div>
+    <div class="strip-connector"></div>
+    <div class="strip-step done">✓ PRD</div>
+    <div class="strip-connector"></div>
+    <div class="strip-step current">UX Design</div>
+    <div class="strip-connector"></div>
+    <div class="strip-step pending">Architecture</div>
+    <div class="strip-connector"></div>
+    <div class="strip-step pending">Epics & Stories</div>
+    <div class="strip-connector"></div>
+    <div class="strip-step pending">Sprint Plan</div>
+  </div>
+  <div class="strip-doc">Active: <span>ux-design-specification.md</span></div>
+</div>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">BMAD Method — Visual Dashboard</div>
+  <h1 class="hero-title">Your methodology,<br>finally visible.</h1>
+  <p class="hero-subtitle">Navigate BMAD's 4-phase workflow, track your active documents, and know exactly what to do next — all without opening a single file.</p>
+  <div class="hero-actions">
+    <button class="btn-primary">Explore the Workflow ↓</button>
+    <button class="btn-secondary">View on GitHub</button>
+    <button class="btn-secondary">Get Started</button>
+  </div>
+</section>
+
+<!-- ── METHODOLOGY MAP ────────────────────────────────── -->
+<section class="map-section">
+  <div class="map-header">Methodology Map — BMADMethod-UI</div>
+
+  <div class="phases">
+
+    <!-- Phase 1: Analysis (Optional) -->
+    <div class="phase" id="phase-1">
+      <div class="phase-header" onclick="togglePhase('phase-1')">
+        <div class="phase-dot" style="background:var(--color-analysis)"></div>
+        <div class="phase-name" style="color:var(--color-analysis)">Phase 1: Analysis</div>
+        <div class="phase-badge" style="color:var(--color-analysis);border-color:rgba(59,130,246,0.3);background:rgba(59,130,246,0.08)">Optional</div>
+        <div class="phase-chevron">▶</div>
+      </div>
+      <div class="workflows">
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name">Brainstorming</div>
+              <div class="workflow-badges">
+                <span class="badge badge-optional">Optional</span>
+                <span class="badge badge-agent">Analyst</span>
+              </div>
+            </div>
+            <code class="workflow-command">/bmad-brainstorming</code>
+          </div>
+        </div>
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name">Market Research</div>
+              <div class="workflow-badges">
+                <span class="badge badge-optional">Optional</span>
+                <span class="badge badge-agent">Analyst</span>
+              </div>
+            </div>
+            <code class="workflow-command">/bmad-bmm-market-research</code>
+          </div>
+        </div>
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name">Product Brief</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent">PM</span>
+              </div>
+            </div>
+            <code class="workflow-command">/bmad-bmm-create-product-brief</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Planning (Active) -->
+    <div class="phase open" id="phase-2">
+      <div class="phase-header" onclick="togglePhase('phase-2')">
+        <div class="phase-dot" style="background:var(--color-planning)"></div>
+        <div class="phase-name" style="color:var(--color-planning)">Phase 2: Planning</div>
+        <div class="phase-badge" style="color:var(--color-planning);border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.08)">In Progress</div>
+        <div class="phase-chevron">▶</div>
+      </div>
+      <div class="workflows">
+        <!-- PRD — completed -->
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card" style="border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.04)">
+            <div class="workflow-card-top">
+              <div class="workflow-name" style="color:var(--color-success)">✓ PRD</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent">PM</span>
+              </div>
+            </div>
+            <code class="workflow-command" style="color:var(--color-success)">/bmad-bmm-create-prd</code>
+          </div>
+        </div>
+        <!-- UX Design — active -->
+        <div class="workflow-row">
+          <div class="caret-col active">▶</div>
+          <div class="workflow-card active">
+            <div class="workflow-card-top">
+              <div class="workflow-name">UX Design</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent">UX Designer</span>
+              </div>
+            </div>
+            <div class="workflow-progress">
+              <div class="progress-meta">
+                <span>Step 9 of 13 — <strong>Design Directions</strong></span>
+                <span style="color:var(--color-planning)">69%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:69%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3: Solutioning -->
+    <div class="phase" id="phase-3">
+      <div class="phase-header" onclick="togglePhase('phase-3')">
+        <div class="phase-dot" style="background:var(--color-inactive)"></div>
+        <div class="phase-name" style="color:var(--text-secondary)">Phase 3: Solutioning</div>
+        <div class="phase-chevron" style="color:var(--text-disabled)">▶</div>
+      </div>
+      <div class="workflows">
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name" style="color:var(--text-disabled)">Architecture</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent" style="opacity:0.5">Architect</span>
+              </div>
+            </div>
+            <code class="workflow-command" style="opacity:0.4">/bmad-bmm-create-architecture</code>
+          </div>
+        </div>
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name" style="color:var(--text-disabled)">Epics & Stories</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent" style="opacity:0.5">PM</span>
+              </div>
+            </div>
+            <code class="workflow-command" style="opacity:0.4">/bmad-bmm-create-epics-and-stories</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4: Implementation -->
+    <div class="phase" id="phase-4">
+      <div class="phase-header" onclick="togglePhase('phase-4')">
+        <div class="phase-dot" style="background:var(--color-inactive)"></div>
+        <div class="phase-name" style="color:var(--text-secondary)">Phase 4: Implementation</div>
+        <div class="phase-chevron" style="color:var(--text-disabled)">▶</div>
+      </div>
+      <div class="workflows">
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name" style="color:var(--text-disabled)">Sprint Planning</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent" style="opacity:0.5">SM</span>
+              </div>
+            </div>
+            <code class="workflow-command" style="opacity:0.4">/bmad-bmm-sprint-planning</code>
+          </div>
+        </div>
+        <div class="workflow-row">
+          <div class="caret-col"></div>
+          <div class="workflow-card inactive">
+            <div class="workflow-card-top">
+              <div class="workflow-name" style="color:var(--text-disabled)">Dev Story</div>
+              <div class="workflow-badges">
+                <span class="badge badge-agent" style="opacity:0.5">Dev</span>
+              </div>
+            </div>
+            <code class="workflow-command" style="opacity:0.4">/bmad-bmm-dev-story</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── DESIGN NOTES ───────────────────────────────────── -->
+<div class="section-divider"></div>
+<div class="design-note">
+  <strong>Design Direction Notes:</strong>
+  Top strip = persistent active document tracker (document-level only). Caret (▶) left of card = current active workflow. Active cards = phase accent color. Inactive cards = greyed/reduced opacity. Optional badges = dashed border. Progress bar inside accordion = step-level detail. Phase 1 whole phase is optional.
+</div>
+
+<script>
+  function togglePhase(id) {
+    const phase = document.getElementById(id);
+    phase.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

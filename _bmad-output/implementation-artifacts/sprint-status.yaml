@@ -1,0 +1,88 @@
+# generated: 2026-03-03
+# project: BMADMethod-UI
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-03-03
+project: BMADMethod-UI
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  epic-1: done
+  1-1-initialize-nextjs-project-with-architecture-configuration: done
+  1-2-shared-types-and-path-utilities: done
+  1-3-bmad-file-parser: done
+  1-4-api-route-handler-with-data-cache: done
+  1-5-cli-entry-point-with-port-detection-and-browser-launch: done
+  epic-1-retrospective: optional
+
+  epic-2: done
+  2-1-design-system-foundation-css-tokens-dark-theme-and-global-styles: done
+  2-2-page-shell-with-data-fetching-and-loading-state: done
+  2-3-phase-accordion-component: done
+  2-4-workflow-card-and-command-badge-components: done
+  2-5-optional-badge-component: done
+  epic-2-retrospective: optional
+
+  # Epic 3 renamed: Phase Navigation & Progress Tracking
+  # (Sprint Change Proposal 2026-03-03: accordion→tabs redesign)
+  epic-3: in-progress
+  3-1-progress-strip-component: done  # superseded — component to be removed by 3-3
+  3-2-step-progress-bar-component: done  # retained
+  3-3-phase-tabs-component: done
+  3-4-page-layout-redesign: done
+  epic-3-retrospective: optional
+
+  # Epic 6: Design-OS Inspired UI Evolution
+  epic-6: in-progress
+  6-1-stepper-style-phase-tabs: done
+  6-2-workflow-timeline-connector: done
+  6-3-rich-empty-state-workflow-cards: done
+  epic-6-retrospective: optional
+
+  epic-4: in-progress
+  4-1-hero-section-component: done
+  4-2-no-install-screen-component: done
+  4-3-error-notice-component: done
+  4-4-responsive-mobile-support: done
+  epic-4-retrospective: optional
+
+  # Epic 5: Document Content Display (NEW — Sprint Change Proposal 2026-03-03)
+  epic-5: done
+  5-1-document-section-parser: done
+  5-2-api-enhancement-for-document-sections: done
+  5-3-document-sections-component: done
+  5-4-workflow-card-document-integration: done
+  epic-5-retrospective: optional
